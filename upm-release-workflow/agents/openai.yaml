@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPM Release Workflow"
+  short_description: "Maintain and release Unity UPM packages."
+  default_prompt: "Use $upm-release-workflow to update changelogs or prepare a Unity UPM package release."
