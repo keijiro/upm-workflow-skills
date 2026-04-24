@@ -37,26 +37,15 @@ preparing the next release.
 
 Copy the root `CHANGELOG.md` into the package directory.
 
-## Step 4: Create AGENTS.md
-
-Create `AGENTS.md` with the workflow pointer:
-
-```text
-This repository contains a UPM Unity package project. Refer to the following
-document for the workflow:
-
-https://raw.githubusercontent.com/keijiro/AgentWorkflows/refs/heads/main/upm-workflow.md
-```
-
-## Step 5: Ignore the Tarball
+## Step 4: Ignore the Tarball
 
 Add `/*.tgz` to `.gitignore`.
 
-## Step 6: Remove .github
+## Step 5: Remove .github
 
 Delete the `.github` directory because GitHub Actions are no longer required.
 
-## Step 7: Finish Up
+## Step 6: Finish Up
 
 Ask the user to perform the following actions:
 

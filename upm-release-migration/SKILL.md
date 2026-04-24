@@ -1,6 +1,6 @@
 ---
 name: upm-release-migration
-description: Migrate an existing Unity UPM package repository to the newer release workflow used for Unity 6.3 signing support. Use when a repository lacks the new root/package `CHANGELOG.md` copies, needs `package.json` field cleanup such as `changelogUrl` and `_upm.changelog`, still contains obsolete GitHub Actions release automation, or is missing `AGENTS.md`.
+description: Migrate an existing Unity UPM package repository to the newer release workflow used for Unity 6.3 signing support. Use when a repository lacks the new root/package `CHANGELOG.md` copies, needs `package.json` field cleanup such as `changelogUrl` and `_upm.changelog`, or still contains obsolete GitHub Actions release automation.
 ---
 
 # UPM Release Migration
@@ -23,7 +23,6 @@ Use this skill to migrate an existing UPM repository to the current release work
 - Remove obsolete fields such as `keywords` and `unityRelease`.
 - Add `_upm.changelog` with an empty string.
 - Copy the root `CHANGELOG.md` into the package directory.
-- Create `AGENTS.md` that points to the workflow document.
 - Add `/*.tgz` to `.gitignore`.
 - Remove the `.github` directory.
 
@@ -35,7 +34,7 @@ Use this skill to migrate an existing UPM repository to the current release work
 ## Guardrails
 
 - Derive changelog content from real releases and commits.
-- Do not leave placeholder text in `CHANGELOG.md` or `AGENTS.md`.
+- Do not leave placeholder text in `CHANGELOG.md`.
 - Keep the new root/package changelog copies identical.
 
 ## Resources
