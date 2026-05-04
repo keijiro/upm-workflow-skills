@@ -1,6 +1,6 @@
 ---
 name: upm-release-workflow
-description: Maintain and release a Unity UPM package repository that follows the `Packages/jp.keijiro.*` layout. Use when updating the `Unreleased` section in `CHANGELOG.md`, preparing a new package release, generating `package.json` `_upm.changelog` metadata, syncing root/package documentation files, creating a GitHub release, or checking release readiness. Keep npm publishing as a manual user step.
+description: Maintain and release a Unity UPM package repository that follows the `Packages/jp.keijiro.*` layout. Use when updating the `Unreleased` section in `CHANGELOG.md`, preparing a new package release, generating `package.json` `_upm.changelog` metadata, syncing root/package documentation files, packing a signed tarball with `upm`, creating a GitHub release, or checking release readiness. Keep npm publishing as a manual user step.
 ---
 
 # UPM Release Workflow
@@ -35,8 +35,9 @@ Use one of these paths.
 
 ### Release the package
 
-- Confirm a `[package-name]-[version].tgz` tarball exists in the repository root.
-- If the tarball is missing, stop and ask the user to export it from the Unity Editor.
+- Pack the package tarball into the repository root with `scripts/pack_package.sh`.
+- The script reads `UPM_SERVICE_ACCOUNT_KEY_ID`, `UPM_SERVICE_ACCOUNT_KEY_SECRET`, and `UPM_SERVICE_ACCOUNT_ORG_ID` from macOS Keychain and invokes `upm pack`.
+- Confirm the generated `[package-name]-[version].tgz` tarball exists in the repository root.
 - Push commits and tags before creating the GitHub release.
 - Build release notes from the latest `CHANGELOG.md` version section, omitting the section heading.
 - Confirm the release title with the user in the form `[version]: [title]`.
@@ -48,11 +49,12 @@ Use one of these paths.
 - Keep root/package copies of `README.md`, `CHANGELOG.md`, and `LICENSE` synchronized.
 - Do not invent release notes. Derive them from `CHANGELOG.md` and commit history.
 - Do not publish to npm from the agent.
-- Stop for user input when a Unity-exported tarball or release title is required.
+- Stop for user input when Keychain credentials are missing, `upm pack` fails, or a release title is required.
 
 ## Resources
 
 - [references/workflow.md](references/workflow.md): Detailed workflow rules and release expectations.
 - `scripts/detect_package_dir.sh`: Print the package directory under `Packages/jp.keijiro.*`.
+- `scripts/pack_package.sh`: Pack the package tarball with `upm` using macOS Keychain credentials.
 - `scripts/render_upm_changelog.py`: Convert the newest released changelog section into Unity Rich Text for `_upm.changelog`.
 - `scripts/sync_package_docs.sh`: Copy root documentation files into the package directory.

@@ -44,13 +44,18 @@ The `_upm` element in `package.json` contains only the `changelog` entry.
 
 ## Releasing the Package
 
-Releasing the package means publishing the tarball exported from Unity as the
-new version.
+Releasing the package means packing the signed tarball with the `upm` CLI and
+publishing it as the new version.
 
 Perform the following tasks:
 
-- Ensure a `[package-name]-[version].tgz` tarball exists in the repository root.
-- Ask the user to export the tarball from the Unity Editor if it is missing.
+- Run `scripts/pack_package.sh` to create the `[package-name]-[version].tgz`
+  tarball in the repository root.
+- The script retrieves `UPM_SERVICE_ACCOUNT_KEY_ID`,
+  `UPM_SERVICE_ACCOUNT_KEY_SECRET`, and `UPM_SERVICE_ACCOUNT_ORG_ID` from macOS
+  Keychain with `security find-generic-password`.
+- If Keychain credentials are missing or `upm pack` fails, stop and report the
+  error.
 - Push commits and tags to the remote repository before creating the release.
 - Use `gh` to create a GitHub release.
 - Copy the latest `CHANGELOG.md` version section into the release notes,
